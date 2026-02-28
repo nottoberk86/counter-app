@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Counter</title>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            background-color: #fafafa;
+            /* Prevents text selection and double-tap zoom on mobile devices */
+            user-select: none; 
+            touch-action: manipulation; 
+        }
+
+        #counter-display {
+            font-size: 5rem;
+            font-weight: bold;
+            text-align: center;
+            padding: 20px 0;
+            background-color: #ffffff;
+            border-bottom: 2px solid #eeeeee;
+        }
+
+        #click-area {
+            flex-grow: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #aaaaaa;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        #click-area:active {
+            background-color: #f0f0f0;
+        }
+
+        #reset-container {
+            padding: 20px;
+            background-color: #ffffff;
+            border-top: 2px solid #eeeeee;
+            display: flex;
+            justify-content: center;
+        }
+
+        button {
+            padding: 15px 40px;
+            font-size: 1.5rem;
+            background-color: #ff4d4d;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        button:active {
+            background-color: #cc0000;
+            transform: translateY(2px);
+            box-shadow: 0 2px 3px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+
+    <div id="counter-display">0</div>
+    
+    <div id="click-area">
+        Tap anywhere in this area to count
+    </div>
+
+    <div id="reset-container">
+        <button id="reset-button">Reset</button>
+    </div>
+
+    <script>
+        let count = 0;
+        const display = document.getElementById('counter-display');
+        const clickArea = document.getElementById('click-area');
+        const resetButton = document.getElementById('reset-button');
+
+        clickArea.addEventListener('pointerdown', () => {
+            count++;
+            display.textContent = count;
+        });
+
+        resetButton.addEventListener('click', () => {
+            count = 0;
+            display.textContent = count;
+        });
+    </script>
+</body>
+</html>
