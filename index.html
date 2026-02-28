@@ -13,7 +13,6 @@
             display: flex;
             flex-direction: column;
             background-color: #fafafa;
-            /* Prevents text selection and double-tap zoom on mobile devices */
             user-select: none; 
             touch-action: manipulation; 
         }
@@ -24,7 +23,25 @@
             text-align: center;
             padding: 20px 0;
             background-color: #ffffff;
+            border: none;
             border-bottom: 2px solid #eeeeee;
+            width: 100%;
+            box-sizing: border-box;
+            color: #000;
+            border-radius: 0;
+            -moz-appearance: textfield; 
+        }
+
+        /* Webkit tarayıcılarda ok işaretlerini gizleme */
+        #counter-display::-webkit-outer-spin-button,
+        #counter-display::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+        #counter-display:focus {
+            outline: none;
+            background-color: #e6f2ff;
         }
 
         #click-area {
@@ -69,7 +86,7 @@
 </head>
 <body>
 
-    <div id="counter-display">0</div>
+    <input type="number" id="counter-display" value="0" inputmode="numeric" pattern="[0-9]*">
     
     <div id="click-area">
         Tap anywhere in this area to count
@@ -86,13 +103,33 @@
         const resetButton = document.getElementById('reset-button');
 
         clickArea.addEventListener('pointerdown', () => {
+            // Klavye açıksa sayma alanına tıklandığında klavyeyi kapatır
+            if(document.activeElement === display) {
+                display.blur(); 
+            }
             count++;
-            display.textContent = count;
+            display.value = count;
         });
 
         resetButton.addEventListener('click', () => {
             count = 0;
-            display.textContent = count;
+            display.value = count;
+        });
+
+        // Kullanıcı klavyeden rakam girdiğinde arka plandaki sayacı günceller
+        display.addEventListener('input', (e) => {
+            const newValue = parseInt(e.target.value, 10);
+            if (!isNaN(newValue)) {
+                count = newValue;
+            }
+        });
+
+        // Rakam tamamen silinip alan boş bırakılırsa sıfıra döner
+        display.addEventListener('blur', (e) => {
+            if (e.target.value === '') {
+                count = 0;
+                display.value = count;
+            }
         });
     </script>
 </body>
